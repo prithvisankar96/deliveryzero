@@ -1,0 +1,64 @@
+/*
+ * The printed page. Plain CSS with hex colours only: html2canvas, which html2pdf.js uses to draw the PDF,
+ * fails on the oklch() and color-mix() values that Tailwind v4 utilities produce.
+ */
+@page { size: A4 portrait; margin: 12mm; }
+
+.sheet { width: 210mm; min-height: 297mm; padding: 12mm; background: #ffffff; box-shadow: 0 1px 2px #16181d1f, 0 8px 24px #16181d14; }
+
+.invoice { width: 186mm; color: #16181d; background: #ffffff; font-family: "IBM Plex Sans", sans-serif; font-size: 11px; line-height: 1.5; overflow-wrap: break-word; }
+.invoice h2 { margin: 0 0 4px; font-size: 11px; font-weight: 600; }
+.invoice p { margin: 0; }
+.invoice .soft { color: #5b616e; }
+.invoice .lines { white-space: pre-line; }
+.invoice .strong { font-weight: 600; }
+
+.inv-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding: 12px 20px; }
+.inv-head h1 { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.2; }
+.inv-head img { display: block; max-width: 200px; max-height: 56px; }
+.inv-head .wordmark { font-size: 22px; font-weight: 600; line-height: 1.2; text-align: right; }
+
+.inv-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 14px 20px; }
+.inv-three .strong { font-size: 13px; }
+.inv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 14px 20px; border-top: 1px solid #dfe2e7; }
+.inv-two .name { font-size: 13px; font-weight: 600; }
+.inv-supply { display: flex; flex-wrap: wrap; gap: 2px 28px; padding: 10px 20px; border-top: 1px solid #dfe2e7; }
+
+.inv-table { width: 100%; margin-top: 6px; border-collapse: collapse; table-layout: fixed; font-size: 10.5px; }
+.inv-table th { padding: 8px 5px; font-weight: 600; text-align: right; vertical-align: bottom; line-height: 1.3; }
+.inv-table td { padding: 7px 5px; text-align: right; vertical-align: top; border-bottom: 1px solid #dfe2e7; }
+.inv-table .left { text-align: left; }
+.inv-table th:first-child, .inv-table td:first-child { padding-left: 12px; text-align: left; }
+.inv-table th:last-child, .inv-table td:last-child { padding-right: 12px; }
+
+.inv-sum { display: grid; grid-template-columns: 1fr 300px; gap: 28px; padding: 12px 12px 14px 20px; }
+.inv-totals { width: 100%; border-collapse: collapse; }
+.inv-totals td { padding: 2px 0; }
+.inv-totals td:last-child { text-align: right; white-space: nowrap; }
+.inv-totals .grand td { padding-top: 8px; border-top: 1px solid #16181d; font-size: 14px; font-weight: 600; }
+.inv-totals .before-grand td { padding: 0 0 6px; }
+
+.inv-pay { display: flex; justify-content: space-between; gap: 28px; padding: 14px 20px; border-top: 1px solid #dfe2e7; }
+.inv-bank { border-collapse: collapse; }
+.inv-bank td { padding: 1px 0; vertical-align: top; }
+.inv-bank td:first-child { width: 112px; color: #5b616e; }
+.inv-qr { width: 150px; flex: none; text-align: center; }
+.inv-qr img { display: block; width: 128px; height: 128px; margin: 0 auto 4px; }
+
+.inv-text { padding: 12px 20px; border-top: 1px solid #dfe2e7; }
+.inv-foot ol { margin: 0; padding: 0; list-style: none; }
+.inv-foot li { display: flex; gap: 6px; }
+.inv-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; padding: 12px 20px 0; border-top: 1px solid #dfe2e7; }
+.inv-sign { width: 230px; flex: none; padding: 12px 14px; text-align: center; }
+.inv-sign .space { display: flex; align-items: center; justify-content: center; height: 72px; }
+.inv-foot .gap { margin-top: 10px; }
+.inv-sign img { display: block; max-width: 200px; max-height: 68px; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-root, .print-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-root { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; background: none !important; }
+  .print-root .scaler { width: auto !important; height: auto !important; }
+  .print-root .sheet { width: auto; min-height: 0; padding: 0; box-shadow: none; transform: none !important; }
+  .inv-table tr, .keep-together { break-inside: avoid; }
+}
